@@ -296,3 +296,14 @@ A project-wide search-and-replace of `hearth`/`Hearth` plus moving the Kotlin pa
 - Message history & replay with timetokens, rooms/presence groups.
 - Auth manager (per-device keys, rotating passcodes), TLS for untrusted networks.
 - iOS/desktop wrapper, Android emulator/device CI, and Play Store-friendly release signing.
+
+
+## License and attribution
+
+Hearth is distributed under the [Apache License 2.0](LICENSE). Copyright 2026 Arthur Banks. See [NOTICE](NOTICE) for project attribution and [CITATION.cff](CITATION.cff) for citation metadata.
+
+If you use Hearth in a game or other project, attribution is appreciated:
+
+> Networking powered by Hearth — https://github.com/art101mark46/Hearth
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance and [SECURITY.md](SECURITY.md) for vulnerability reporting.
