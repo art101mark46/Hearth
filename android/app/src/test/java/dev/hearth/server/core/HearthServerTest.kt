@@ -17,6 +17,7 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.HttpURLConnection
 import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketTimeoutException
@@ -645,8 +646,14 @@ class HearthServerTest {
         assertEquals(0, server.boundPort)
         assertNull(server.boundDiscoveryPort)
 
-        // Both sockets were released.
-        ServerSocket(tcpPort).use { }
+        // Probe the TCP port using the same SO_REUSEADDR setting as Hearth.
+        // A recently closed client connection can leave the tuple in TIME_WAIT;
+        // a default ServerSocket (reuseAddress=false) would incorrectly report
+        // that as a still-bound listener even though Hearth has released it.
+        ServerSocket().use { probe ->
+            probe.reuseAddress = true
+            probe.bind(InetSocketAddress("0.0.0.0", tcpPort))
+        }
         DatagramSocket(udpPort).use { }
 
         // Starting the same instance again works and serves new clients.
