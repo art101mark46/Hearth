@@ -1,0 +1,28 @@
+{
+  "name": "hearth",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hearth — a self-hosted, LAN-only realtime messaging server + client SDK for family games. Working name; easy to rename.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @hearth/protocol && npm run build -w @hearth/client && npm run build -w @hearth/server",
+    "typecheck": "npm run build -w @hearth/protocol && tsc -p packages/server/tsconfig.json --noEmit && tsc -p packages/client/tsconfig.json --noEmit",
+    "test": "npm run build -w @hearth/protocol && vitest run",
+    "test:watch": "vitest",
+    "test:android": "npm run build && node scripts/android-cross-impl.mjs",
+    "test:android-jvm": "cd android && ./gradlew :app:testDebugUnitTest",
+    "server": "npm run build && node packages/server/dist/cli.js",
+    "demo": "npm run build && node packages/server/dist/cli.js --port 8080 --name Hearth --static examples/demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

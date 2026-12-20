@@ -1,0 +1,30 @@
+{
+  "name": "@hearth/client",
+  "version": "0.1.0",
+  "description": "Hearth JavaScript client SDK — PubNub-style pub/sub and presence for family games on a local network.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./discovery": {
+      "types": "./dist/discovery.d.ts",
+      "import": "./dist/discovery.js"
+    },
+    "./browser": "./dist/hearth.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs"
+  },
+  "dependencies": {
+    "@hearth/protocol": "0.1.0"
+  }
+}

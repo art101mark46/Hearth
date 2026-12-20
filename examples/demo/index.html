@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b45309">
+  <title>Hearth — Family Lobby</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="flame" aria-hidden="true"></span>
+        <div>
+          <h1>Hearth</h1>
+          <p id="server-line">Looking for the server…</p>
+        </div>
+      </div>
+      <span id="status-pill" class="pill pill--connecting" role="status">Connecting…</span>
+    </header>
+
+    <section class="card join" id="join-card" hidden>
+      <label for="name-input">What should everyone call you?</label>
+      <div class="row">
+        <input id="name-input" maxlength="24" placeholder="e.g. Sam" autocomplete="off" autocapitalize="words">
+        <button id="name-btn" class="primary" type="button">Join the lobby</button>
+      </div>
+      <p class="hint">This page is served by the Hearth server on your family’s Wi-Fi. Pick a name and you’ll see everyone else who has this page open.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card chat">
+        <div class="card-head">
+          <h2>Lobby</h2>
+          <span id="occupancy" class="badge">0 online</span>
+        </div>
+        <ol id="messages" class="messages" aria-live="polite" aria-label="Lobby messages">
+          <li class="empty" id="messages-empty">No messages yet — say hi!</li>
+        </ol>
+        <form id="composer" class="composer" autocomplete="off">
+          <label class="sr-only" for="message-input">Message</label>
+          <input id="message-input" placeholder="Say something to the room…" maxlength="500" disabled>
+          <button id="send-btn" class="primary" type="submit" disabled>Send</button>
+        </form>
+      </div>
+
+      <aside class="card people">
+        <div class="card-head">
+          <h2>Who’s here</h2>
+        </div>
+        <ul id="people" class="people-list" aria-label="People online">
+          <li class="empty">Nobody yet.</li>
+        </ul>
+        <div class="quick">
+          <h3>Quick signals</h3>
+          <div class="chips">
+            <button class="chip" type="button" data-msg="👋 Ready when you are!">👋 Ready</button>
+            <button class="chip" type="button" data-msg="🎲 Your turn!">🎲 Your turn</button>
+            <button class="chip" type="button" data-msg="⏳ Give me a minute…">⏳ One minute</button>
+            <button class="chip" type="button" data-msg="🏆 Good game!">🏆 Good game</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      Demo page for the Hearth server · everything stays on this Wi-Fi
+    </footer>
+  </main>
+
+  <script src="/sdk/hearth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
