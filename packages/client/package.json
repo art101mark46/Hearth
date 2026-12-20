@@ -18,13 +18,14 @@
     },
     "./browser": "./dist/hearth.mjs"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "build": "tsc -p tsconfig.json && node build.mjs"
   },
   "dependencies": {
     "@hearth/protocol": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
   }
 }
