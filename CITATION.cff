@@ -5,7 +5,6 @@ type: software
 authors:
   - family-names: Banks
     given-names: Arthur
-    affiliation: Original creator
 repository-code: "https://github.com/art101mark46/Hearth"
 license: Apache-2.0
 version: 0.1.0
